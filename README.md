@@ -1,74 +1,134 @@
-# 🩺 Heart Care Centre: Clinic Management System
+# 🩺 Heart Care Centre — Clinic Management System
 
-A full-stack, responsive medical clinic website and secure administrative dashboard built for a cardiology practice. This application streamlines patient appointment scheduling and provides clinic staff with a protected, centralized system to manage patient flow.
+A full-stack clinic management platform designed for a cardiology practice. The application provides patients with an intuitive appointment booking experience and gives clinic administrators a secure dashboard to manage appointments and patient records.
 
-## 🚀 Features
+## ✨ Key Features
 
-### Public Patient Portal
-* **Modern UI/UX:** Responsive, mobile-first design built with Tailwind CSS.
-* **Dynamic Routing:** Seamless, instant page transitions using React Router.
-* **Appointment Booking:** Interactive, full-stack booking form with validation (e.g., weekend blocking, strict age/phone constraints).
-* **Clinic Information:** Detailed doctor credentials, service descriptions, and an integrated clinic location map.
+### Patient Portal
+- Responsive, mobile-friendly interface.
+- Appointment booking with form validation.
+- Clinic information, doctor credentials and services.
+- Integrated clinic location map.
+- Seamless navigation using React Router.
 
-### Secure Admin Dashboard
-* **Authentication:** Protected login system utilizing `bcrypt` for one-way password hashing.
-* **Authorization:** Stateless session management using JSON Web Tokens (JWT) to secure API endpoints.
-* **Data Aggregation:** Complex MySQL JOIN queries to combine and display patient details with their respective appointment times.
-* **Real-time Status Management:** Interactive dashboard allowing staff to instantly update appointment statuses (Pending, Confirmed, Cancelled) with immediate UI feedback.
+### Admin Dashboard
+- Secure administrator authentication.
+- Password hashing using bcrypt.
+- JWT-based authentication and protected API routes.
+- Patient and appointment management.
+- Appointment status updates: Pending, Confirmed and Cancelled.
+- MySQL queries for retrieving patient and appointment information.
 
 ## 🛠️ Tech Stack
 
-**Frontend:**
-* React (Vite)
-* Tailwind CSS v3
-* React Router DOM
-* Lucide React (Icons)
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Routing | React Router DOM |
+| Backend | Node.js, Express.js |
+| Authentication | JWT, bcrypt |
+| Database | MySQL |
+| Icons | Lucide React |
 
-**Backend:**
-* Node.js
-* Express.js
-* JSON Web Tokens (JWT)
-* bcrypt
+## 📁 Project Structure
 
-**Database:**
-* MySQL (Relational Schema)
+```text
+ggs-medical-website/
+├── frontend/
+│   ├── src/
+│   └── package.json
+├── backend/
+│   ├── routes/
+│   ├── package.json
+│   └── server.js
+└── README.md
+```
+
+*Note: Adjust this structure to match the actual repository folders.*
+
+## ⚙️ Getting Started
+
+### Prerequisites
+- Node.js and npm
+- MySQL Server
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/deva2905/ggs-medical-website.git
+cd ggs-medical-website
+```
+
+### 2. Configure the database
+
+Create a MySQL database named `ggs_medical` and configure the required tables.
+
+Use your database credentials in the backend environment configuration.
+
+### 3. Configure environment variables
+
+Create a `.env` file in the backend directory.
+
+Add the required configuration:
+
+```env
+DB_HOST=localhost
+DB_USER=your_username
+DB_PASSWORD=your_password
+DB_NAME=ggs_medical
+JWT_SECRET=your_secret_key
+PORT=5000
+```
+
+Use the actual variable names expected by your backend code.
+
+### 4. Install dependencies
+
+Install frontend dependencies:
+
+```bash
+cd frontend
+npm install
+```
+
+Install backend dependencies:
+
+```bash
+cd ../backend
+npm install
+```
+
+### 5. Run the application
+
+Start the backend:
+
+```bash
+npm start
+```
+
+In a separate terminal, start the frontend:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## 🔐 Security
+
+- Password hashing with bcrypt.
+- JWT-based authentication.
+- Protected administrative routes.
+- Environment-based configuration for sensitive credentials.
+
+## 👨‍💻 Developer
+
+**Deva Nandan**
+
+[GitHub Profile](https://github.com/deva2905)
 
 ---
 
-## ⚙️ Local Setup & Installation
-
-Follow these steps to run the application locally on your machine.
-
-### Prerequisites
-* Node.js installed
-* MySQL Server installed and running
-
-### 1. Database Setup
-Open your MySQL command line or Workbench and run the following commands to construct the database schema:
-
-```sql
-CREATE DATABASE ggs_medical;
-USE ggs_medical;
-
-CREATE TABLE Patients (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-    email VARCHAR(255),
-    age INT,
-    gender VARCHAR(15)
-);
-
-CREATE TABLE Appointments (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    patient_id INT NOT NULL,
-    date DATE NOT NULL,
-    status VARCHAR(50) DEFAULT 'Pending',
-    FOREIGN KEY (patient_id) REFERENCES Patients(id) ON DELETE CASCADE
-);
-
-CREATE TABLE Admin (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL
-);
+*Built as a full-stack web development project to demonstrate frontend development, backend API design, database integration and authentication.*
